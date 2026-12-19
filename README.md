@@ -1,49 +1,55 @@
 # Paradox Poison
 
-LLMNR, NBT-NS, MDNS, and WPAD poisoner + credential harvester.
+LLMNR / NBT-NS / mDNS poisoner and credential harvester (Responder).
 
-Classic internal network weapon for capturing NetNTLM hashes.
+Paradox operator kit with Linux + Termux helpers.
 
 **Upstream:** [lgandx/Responder](https://github.com/lgandx/Responder)
 
 ---
 
-## Install
+## Files
 
-### Linux
+| File | Purpose |
+|------|---------|
+| `install-linux.sh` | Clone + basic setup on Linux |
+| `install-termux.sh` | Termux helper |
+| `README.md` | This file |
+
+---
+
+## Quick Start (Linux)
 
 ```bash
-git clone https://github.com/lgandx/Responder.git
+git clone https://github.com/Paradoxdreamer/paradox-poison.git
+cd paradox-poison
+chmod +x install-linux.sh
+./install-linux.sh
+
 cd Responder
 sudo python3 Responder.py -I eth0 -rdwv
-```
-
-### Termux
-
-Works, but needs root or proper interface handling. Better on a real Linux box or Kali Nethunter.
-
-```bash
-pkg install python git
-git clone https://github.com/lgandx/Responder.git
-cd Responder
-python Responder.py -h
 ```
 
 ---
 
-## Typical Usage
+## Termux
 
-```bash
-sudo python3 Responder.py -I eth0 -rdwv
-# then wait for hashes, or combine with ntlmrelayx
-```
+Limited. Best used on Kali Nethunter or a real Linux box. The helper just clones the repo.
 
 ---
 
 ## Notes
 
-- Extremely effective on Windows networks with LLMNR/NBT-NS enabled
-- Modern environments may have mitigations (disable LLMNR, SMB signing, etc.)
-- Always use on authorized networks only
+Classic internal network tool for capturing NetNTLM hashes.  
+Use only on networks you are authorized to test.
 
-Part of the Paradox internal kit.
+---
+
+## Paradox Collection
+
+- Paradox Sovereign → Havoc
+- Paradox Alloy → Sliver
+- Paradox Phantom → Evilginx
+- Paradox Oracle → BloodHound
+- **Paradox Poison** → Responder (this)
+- Paradox Relay → krbrelayx
